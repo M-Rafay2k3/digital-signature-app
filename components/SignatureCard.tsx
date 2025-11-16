@@ -86,16 +86,6 @@ export default function SignatureCard({ signature,onDelete }: SignatureCardProps
                 html: htmlContent,
                 base64: false
             });
-
-            // Creating a Custom FileName
-            const timestamp = new Date().toISOString().split('T')[0];
-            const signatureName = signature.signature_name || 'Signature';
-            const filename =`${signatureName}_${timestamp}.pdf`;
-
-            //Copying to cache with Custom FileName
-            const fileUri = `${FileSystem.cacheDirectory}${filename}`;
-            await FileSystem.copyAsync({from: uri, to: fileUri});
-
             // Check if sharing is available
             if(!(await Sharing.isAvailableAsync())){
                 Alert.alert('Error','Sharing is not available on this device');
